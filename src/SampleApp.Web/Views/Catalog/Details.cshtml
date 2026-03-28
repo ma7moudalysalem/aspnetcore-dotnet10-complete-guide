@@ -1,0 +1,19 @@
+@model CatalogItem
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<section class="detail-card">
+    <p class="eyebrow">Catalog item</p>
+    <h1>@Model.Name</h1>
+    <div class="detail-meta">
+        <span class="category-pill">@Model.Category</span>
+        <status-badge is-active="@Model.IsActive"></status-badge>
+        <strong>@Model.Price.ToString("C")</strong>
+    </div>
+    <p>@Model.Description</p>
+    <div class="hero-actions">
+        <a class="btn btn-accent" asp-action="Index">Back to catalog</a>
+        <a class="btn btn-muted" href="/api/catalog/@Model.Id">Open API response</a>
+    </div>
+</section>

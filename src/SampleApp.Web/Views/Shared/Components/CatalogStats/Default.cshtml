@@ -1,0 +1,22 @@
+@model CatalogStatsViewModel
+
+<section class="stats-widget">
+    <div class="section-heading">
+        <p class="eyebrow">View component</p>
+        <h2>Catalog statistics</h2>
+    </div>
+    <div class="summary-grid">
+        <article>
+            <span>Total items</span>
+            <strong>@Model.TotalItems</strong>
+        </article>
+        <article>
+            <span>Active items</span>
+            <strong>@Model.ActiveItems</strong>
+        </article>
+        <article>
+            <span>Categories</span>
+            <strong>@string.Join(", ", Model.Categories)</strong>
+        </article>
+    </div>
+</section>

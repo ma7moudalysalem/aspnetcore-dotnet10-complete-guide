@@ -1,0 +1,62 @@
+@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DotNet10 Sample App</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/DotNet10.SampleApp.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="site-chrome container-wide">
+                <a class="brand-mark" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-kicker">.NET 10</span>
+                    <span class="brand-name">DotNet10 Sample</span>
+                </a>
+                <nav class="site-nav">
+                    <a asp-area="" asp-controller="Home" asp-action="Index">Overview</a>
+                    <a asp-area="" asp-controller="Catalog" asp-action="Index">Catalog</a>
+                    <a asp-area="" asp-controller="Operations" asp-action="Index">Operations</a>
+                    <a href="/api/catalog">API</a>
+                    <a href="/metrics">Metrics</a>
+                    <a href="/health">Health</a>
+                    <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-area="" asp-controller="Account" asp-action="Logout">Logout (@User.Identity.Name)</a>
+                    }
+                    else
+                    {
+                        <a asp-area="" asp-controller="Account" asp-action="Login">Login</a>
+                    }
+                </nav>
+            </div>
+        </header>
+
+        <main role="main" class="container-wide main-content">
+            @RenderBody()
+        </main>
+
+        <footer class="site-footer container-wide">
+            <div>
+                <strong>DotNet10 Sample App</strong>
+                <span>Demonstrates MVC, APIs, auth, caching, background jobs, and tests.</span>
+            </div>
+            <div class="footer-meta">
+                <span>Trace: @Context.TraceIdentifier</span>
+                <span>Timing: @(Context.Response.Headers["X-Request-Duration-ms"].FirstOrDefault() ?? "pending") ms</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

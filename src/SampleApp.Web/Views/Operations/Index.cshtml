@@ -1,0 +1,73 @@
+@model OperationsDashboardViewModel
+@{
+    ViewData["Title"] = "Operations";
+}
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Admin operations</p>
+        <h1>Queue background work</h1>
+        <p>This area demonstrates authorization, distributed caching configuration, hosted workers, and operational visibility.</p>
+    </div>
+
+    @if (TempData["QueuedMessage"] is string message)
+    {
+        <div class="notice-banner">@message</div>
+    }
+
+    <div class="summary-grid">
+        <article>
+            <span>Total processed</span>
+            <strong>@Model.TotalProcessed</strong>
+        </article>
+        <article>
+            <span>Recent jobs</span>
+            <strong>@Model.RecentJobs.Count</strong>
+        </article>
+        <article>
+            <span>Distributed cache</span>
+            <strong>@(Model.RedisConfigured ? "Redis" : "In-memory")</strong>
+        </article>
+    </div>
+
+    <section class="form-shell narrow-section">
+        <h2>Queue report job</h2>
+        <form method="post" asp-action="Queue" class="row g-3">
+            @Html.AntiForgeryToken()
+            <div class="col-md-6">
+                <label class="form-label" for="ReportName">Report name</label>
+                <input class="form-control" id="ReportName" name="ReportName" value="Nightly Sales Digest" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="RequestedByEmail">Requested by email</label>
+                <input class="form-control" id="RequestedByEmail" name="RequestedByEmail" value="ops@mvcbook.local" />
+            </div>
+            <div class="col-12 hero-actions">
+                <button type="submit" class="btn btn-accent">Queue background job</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="section-block">
+        <div class="section-heading">
+            <p class="eyebrow">Recent activity</p>
+            <h2>Job history</h2>
+        </div>
+        <div class="catalog-grid compact-grid">
+            @foreach (var job in Model.RecentJobs)
+            {
+                <article class="catalog-card">
+                    <div class="card-header-row">
+                        <span class="category-pill">@job.ReportName</span>
+                        <span class="status-badge @(job.Status == "Completed" ? "active" : "inactive")">@job.Status</span>
+                    </div>
+                    <p>@job.RequestedByEmail</p>
+                    <div class="card-footer-row">
+                        <strong>@job.RequestedByUser</strong>
+                        <span>@job.CreatedAtUtc.ToLocalTime().ToString("g")</span>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+</section>

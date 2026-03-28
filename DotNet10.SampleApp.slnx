@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/SampleApp.Web/DotNet10.SampleApp.Web.csproj" />
+  <Project Path="tests/SampleApp.Tests/DotNet10.SampleApp.Tests.csproj" />
+</Solution>

@@ -1,0 +1,54 @@
+@model CatalogIndexViewModel
+@{
+    ViewData["Title"] = "Catalog";
+}
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Chapter-aligned feature</p>
+        <h1>Catalog</h1>
+        <p>Explore the MVC view and compare it with the matching JSON API at <code>/api/catalog</code> and the OpenAPI docs at <code>/swagger</code>.</p>
+    </div>
+
+    <div class="toolbar-row">
+        <form method="get" class="search-form">
+            <input type="search" name="searchTerm" value="@Model.SearchTerm" placeholder="Search by name or description" />
+            <select name="category">
+                <option value="">All categories</option>
+                @foreach (var category in Model.AvailableCategories)
+                {
+                    <option value="@category" selected="@(category == Model.Category)">@category</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-accent">Filter</button>
+            <a class="btn btn-muted" asp-action="Create">Create item</a>
+        </form>
+    </div>
+
+    <div class="catalog-grid">
+        @foreach (var item in Model.Items)
+        {
+            <article class="catalog-card">
+                <div class="card-header-row">
+                    <span class="category-pill">@item.Category</span>
+                    <status-badge is-active="@item.IsActive"></status-badge>
+                </div>
+                <div>
+                    <h3>@item.Name</h3>
+                    <p>@item.Description</p>
+                </div>
+                <div class="card-footer-row">
+                    <strong>@item.Price.ToString("C")</strong>
+                    <a asp-action="Details" asp-route-id="@item.Id">Inspect</a>
+                </div>
+            </article>
+        }
+    </div>
+
+    @if (!Model.Items.Any())
+    {
+        <p class="mt-4">No items matched your current filter.</p>
+    }
+</section>
+
+@await Component.InvokeAsync("CatalogStats")

@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Access denied";
+}
+
+<section class="section-block narrow-section">
+    <p class="eyebrow">Authorization demo</p>
+    <h1>Access denied</h1>
+    <p>Your current account does not have permission to manage operational workflows.</p>
+    <div class="hero-actions">
+        <a class="btn btn-accent" asp-controller="Account" asp-action="Login">Switch account</a>
+        <a class="btn btn-muted" asp-controller="Home" asp-action="Index">Back home</a>
+    </div>
+</section>

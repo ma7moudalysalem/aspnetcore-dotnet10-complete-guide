@@ -1,0 +1,94 @@
+@model HomeDashboardViewModel
+@{
+    ViewData["Title"] = "Companion App";
+}
+
+<section class="hero-panel">
+    <div class="hero-copy">
+        <p class="eyebrow">ASP.NET Core MVC in .NET 10</p>
+        <h1>Run the concepts from the book in one focused sample.</h1>
+        <p class="hero-text">
+            This companion app demonstrates MVC views, Web APIs, DI, validation, middleware,
+            view components, Tag Helpers, and testable service-layer design.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-accent" asp-controller="Catalog" asp-action="Index">Open catalog</a>
+            <a class="btn btn-muted" href="/api/catalog">Hit JSON API</a>
+            <a class="btn btn-muted" href="/swagger">Open Swagger</a>
+            <a class="btn btn-muted" asp-controller="Account" asp-action="Login">Try login flow</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <div class="metric-grid">
+            <article>
+                <span>Total items</span>
+                <strong>@Model.TotalItems</strong>
+            </article>
+            <article>
+                <span>Active items</span>
+                <strong>@Model.ActiveItems</strong>
+            </article>
+            <article>
+                <span>Average price</span>
+                <strong>@Model.AveragePrice.ToString("C")</strong>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Feature map</p>
+        <h2>What this sample covers</h2>
+    </div>
+    <div class="feature-grid">
+        <article>
+            <h3>MVC + Razor</h3>
+            <p>Server-rendered catalog pages with validation and shared layout composition.</p>
+        </article>
+        <article>
+            <h3>Web API</h3>
+            <p>API endpoints use `ApiController`, model validation, and JSON responses.</p>
+        </article>
+        <article>
+            <h3>Middleware</h3>
+            <p>Each request is timed and annotated with a response header for diagnostics.</p>
+        </article>
+        <article>
+            <h3>Reusable UI</h3>
+            <p>A view component and status badge Tag Helper keep presentation concerns clean.</p>
+        </article>
+        <article>
+            <h3>Persistence</h3>
+            <p>SQLite-backed EF Core storage now lets the sample survive restarts and model real data flow.</p>
+        </article>
+        <article>
+            <h3>Security + Ops</h3>
+            <p>Cookie auth, role-based authorization, distributed caching, and background workers support later book chapters.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Featured items</p>
+        <h2>Seed data from the in-memory repository</h2>
+    </div>
+    <div class="catalog-grid compact-grid">
+        @foreach (var item in Model.FeaturedItems)
+        {
+            <article class="catalog-card">
+                <div class="card-header-row">
+                    <span class="category-pill">@item.Category</span>
+                    <status-badge is-active="@item.IsActive"></status-badge>
+                </div>
+                <h3>@item.Name</h3>
+                <p>@item.Description</p>
+                <div class="card-footer-row">
+                    <strong>@item.Price.ToString("C")</strong>
+                    <a asp-controller="Catalog" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                </div>
+            </article>
+        }
+    </div>
+</section>
